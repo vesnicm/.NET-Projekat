@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="MiniGenerator.Domain/MiniGenerator.Domain.csproj" />
-  <Project Path="MiniGenerator.Reflection/MiniGenerator.Reflection.csproj" />
+  <Project Path="MiniGenerator.Reflection/MiniGenerator.Reflection.csproj" Id="da49c771-59f5-4875-87d0-e5279afa71cf" />
 </Solution>
