@@ -29,5 +29,45 @@ namespace MiniGenerator.Reflection
 
             return dest; //vraca Dto
         }
+        public static TDest MapCached<TSource, TDest>(TSource source) where TDest : new()//Sluzi samo za kopiranje, pomocu parova iz MapCache
+        {
+            ArgumentNullException.ThrowIfNull(source); //Opet ako je source null
+            var dest = new TDest();
+
+            foreach (var (sP, dP) in MapCache<TSource, TDest>.Pairs)
+            {
+                dP.SetValue(dest, sP.GetValue(source));
+            }
+            return dest;
+        }
+
+        private static class MapCache<TSource, TDest>
+        {
+            public static readonly (PropertyInfo Source, PropertyInfo Dest)[] Pairs = Build();
+
+            private static (PropertyInfo, PropertyInfo)[] Build()// Samo jednom se poziva i pamti u statickoj promenljivoj Pairs
+            {
+                var pairs = new List<(PropertyInfo, PropertyInfo)>();
+                var destType = typeof(TDest);
+
+                foreach (var sP in typeof(TSource).GetProperties(Flags))
+                {
+                    if (!sP.CanRead || sP.GetIndexParameters().Length > 0) continue;
+
+                    var dP = destType.GetProperty(sP.Name, Flags);
+                    if (dP is null || !dP.CanWrite) continue;
+                    if (!dP.PropertyType.IsAssignableFrom(sP.PropertyType)) continue;
+
+                    pairs.Add((sP, dP));
+                }
+
+                return pairs.ToArray();
+            }
+
+            //Glavna razlika izmedju Map i MapCached je sto se u MapCached parovi svojstava pamte u statickoj promenljivoj Pairs,
+            //dok se u Map svaki put ponovo trazi svojstvo.
+            //To znaci da je MapCached brzi jer ne mora svaki put da trazi svojstva, vec koristi vec pronadjene parove.
+        }
     }
 }
+
