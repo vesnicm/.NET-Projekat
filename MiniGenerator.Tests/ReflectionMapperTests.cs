@@ -48,7 +48,7 @@ namespace MiniGenerator.Tests
         {
             Id = 1,
             ISBN = "978-86-521-2838-4",
-            Naziv = "Na Drini ćuprija",
+            Naslov = "Na Drini ćuprija",
             GodinaIzdanja = 1945,
             BrojStrana = 380,
             Cena = 1299.99m,
@@ -69,7 +69,7 @@ namespace MiniGenerator.Tests
         {
             Assert.Equal(knjiga.Id, dto.Id);
             Assert.Equal(knjiga.ISBN, dto.ISBN);
-            Assert.Equal(knjiga.Naziv, dto.Naziv);
+            Assert.Equal(knjiga.Naslov, dto.Naziv);
             Assert.Equal(knjiga.GodinaIzdanja, dto.GodinaIzdanja);
             Assert.Equal(knjiga.BrojStrana, dto.BrojStrana);
             Assert.Equal(knjiga.Cena, dto.Cena);

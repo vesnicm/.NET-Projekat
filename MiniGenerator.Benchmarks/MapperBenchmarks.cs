@@ -21,7 +21,7 @@ namespace MiniGenerator.Benchmarks
                 {
                     Id = i,
                     ISBN = $"978-86-{i:D7}",
-                    Naziv = $"Knjiga {i}",
+                    Naslov = $"Knjiga {i}",
                     GodinaIzdanja = 1900 + i % 125,
                     BrojStrana = 100 + i % 900,
                     Cena = 500m + i % 3000,
