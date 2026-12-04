@@ -1,6 +1,7 @@
 ﻿namespace MiniGenerator.Domain
 {
-    public class Autor
+    [MiniGenerator.GenerateDto]
+    public partial class Autor
     {
         public int Id { get; set; }
         public string Ime { get; set; }

@@ -1,6 +1,7 @@
 ﻿namespace MiniGenerator.Domain
 {
-    public class Knjiga
+    [MiniGenerator.GenerateDto]
+    public partial class Knjiga
     {
         public int Id { get; set; }
         public string ISBN { get; set; }

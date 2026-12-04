@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="MiniGenerator.Benchmarks/MiniGenerator.Benchmarks.csproj" Id="e55bb2ec-dc68-4b48-a14a-bc559e3afc7e" />
   <Project Path="MiniGenerator.Domain/MiniGenerator.Domain.csproj" />
+  <Project Path="MiniGenerator.Generator/MiniGenerator.Generator.csproj" Id="152c5d0b-2234-41f7-a452-27506ce508ea" />
   <Project Path="MiniGenerator.Reflection/MiniGenerator.Reflection.csproj" Id="da49c771-59f5-4875-87d0-e5279afa71cf" />
   <Project Path="MiniGenerator.Tests/MiniGenerator.Tests.csproj" Id="d34c413e-127a-414c-8646-47f7bf79555a" />
 </Solution>
